@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Host: abretrit.ru
+Sitemap: https://abretrit.ru/sitemap.xml
