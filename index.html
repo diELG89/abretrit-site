@@ -2003,6 +2003,120 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
   .footer-links { gap: 1rem; }
   .legal-page { padding: 4rem 1.2rem 3rem; }
 }
+
+/* ─── CONSENT MODAL ─── */
+.consent-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  background: rgba(2, 6, 14, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.consent-overlay.open { display: flex; }
+.consent-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem 1.6rem 1.4rem;
+  background: linear-gradient(160deg, rgba(16, 30, 48, 0.99), rgba(8, 16, 30, 0.99));
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.consent-modal h2 {
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+  padding-right: 1.5rem;
+}
+.consent-modal > p {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+.consent-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.consent-close:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;
+}
+.consent-check input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.1rem;
+  accent-color: var(--accent1);
+  cursor: pointer;
+}
+.consent-check span {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.consent-check a { color: var(--accent1); }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.consent-btn {
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s, background 0.2s;
+}
+.consent-btn-primary {
+  background: var(--accent1);
+  color: #04141a;
+}
+.consent-btn-primary:not(:disabled):hover { transform: translateY(-1px); opacity: 0.92; }
+.consent-btn-primary:disabled { opacity: 0.38; cursor: not-allowed; }
+.consent-btn-ghost {
+  background: transparent;
+  border-color: var(--glass-border);
+  color: var(--text-secondary);
+}
+.consent-btn-ghost:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+.consent-note {
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  margin: 0.9rem 0 0 !important;
+}
+@media (max-width: 480px) {
+  .consent-modal { padding: 1.7rem 1.1rem 1.1rem; }
+  .consent-actions { flex-direction: column-reverse; }
+  .consent-btn { width: 100%; }
+}
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -2414,6 +2528,24 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
   </div>
 </footer>
 
+<!-- CONSENT GATE BEFORE BOOKING -->
+<div class="consent-overlay" id="consentOverlay" aria-hidden="true">
+  <div class="consent-modal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" aria-describedby="consentDesc">
+    <button type="button" class="consent-close" id="consentClose" aria-label="Закрыть">✕</button>
+    <h2 id="consentTitle">Перед оформлением заявки</h2>
+    <p id="consentDesc">Чтобы перейти к форме записи, подтвердите, что ознакомились с документами.</p>
+    <label class="consent-check" for="consentCheckbox">
+      <input type="checkbox" id="consentCheckbox">
+      <span>Я ознакомился и согласен с условиями <a href="offer.html" target="_blank" rel="noopener">Публичной оферты</a> и <a href="privacy.html" target="_blank" rel="noopener">Политики конфиденциальности</a></span>
+    </label>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn consent-btn-primary" id="consentContinue" disabled>Перейти к форме</button>
+      <button type="button" class="consent-btn consent-btn-ghost" id="consentCancel">Отмена</button>
+    </div>
+    <p class="consent-note">Галочка не проставлена заранее. Согласие фиксируется в момент перехода к форме записи.</p>
+  </div>
+</div>
+
 <script>
   // Nav scroll
   const nav = document.getElementById('nav');
@@ -2722,6 +2854,79 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
       textBackground: '#c3f1fd'
     }
   });
+</script>
+
+<script>
+  // Explicit consent before any booking / order form
+  (function () {
+    var overlay = document.getElementById('consentOverlay');
+    var checkbox = document.getElementById('consentCheckbox');
+    var continueBtn = document.getElementById('consentContinue');
+    var closeBtn = document.getElementById('consentClose');
+    var cancelBtn = document.getElementById('consentCancel');
+    var pendingUrl = null;
+    var lastFocus = null;
+
+    function isBookingLink(href) {
+      try {
+        var host = new URL(href, window.location.href).hostname.toLowerCase();
+        return host === 'forms.yandex.ru' ||
+          host === 'booknow.ru' || /\.booknow\.ru$/.test(host) ||
+          host === 'chachatravel.ru' || /\.chachatravel\.ru$/.test(host);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openConsent(url) {
+      pendingUrl = url;
+      lastFocus = document.activeElement;
+      checkbox.checked = false; // never pre-checked
+      continueBtn.disabled = true;
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      window.setTimeout(function () { checkbox.focus(); }, 50);
+    }
+
+    function closeConsent() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      pendingUrl = null;
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      if (overlay.contains(e.target)) return;
+      var link = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link || !isBookingLink(link.href)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      openConsent(link.href);
+    }, true);
+
+    checkbox.addEventListener('change', function () {
+      continueBtn.disabled = !checkbox.checked;
+    });
+
+    continueBtn.addEventListener('click', function () {
+      if (!checkbox.checked || !pendingUrl) return;
+      var url = pendingUrl;
+      closeConsent();
+      window.open(url, '_blank', 'noopener');
+    });
+
+    closeBtn.addEventListener('click', closeConsent);
+    cancelBtn.addEventListener('click', closeConsent);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeConsent();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeConsent();
+    });
+  })();
 </script>
 
 </body>
