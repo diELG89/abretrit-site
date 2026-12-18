@@ -1194,6 +1194,18 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
   margin-bottom: 1.1rem;
 }
 .expert-bio strong { color: var(--accent1); }
+.expert-list {
+  margin: 0 0 1.1rem;
+  padding-left: 1.25rem;
+}
+.expert-list li {
+  font-size: 0.86rem;
+  color: rgba(180, 235, 230, 0.75);
+  line-height: 1.8;
+  margin-bottom: 0.35rem;
+}
+.expert-list li::marker { color: var(--accent1); }
+.expert-list strong { color: var(--accent1); }
 
 /* ─── PRICING ─── */
 .section-pricing {
@@ -1784,6 +1796,32 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
   line-height: 1.75;
   margin-bottom: 0.8rem;
 }
+.modal-heading {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--text);
+  margin-top: 1.8rem;
+  margin-bottom: 0.7rem;
+}
+.modal-quote {
+  margin: 1.6rem 0 0;
+  padding: 1rem 1.2rem;
+  border-left: 2px solid var(--accent1);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(79, 209, 197, 0.06);
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text);
+}
+.modal-quote-source {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+.modal-result-list li strong { color: var(--text); }
 .btn-more {
   display: inline-flex;
   align-items: center;
@@ -2146,7 +2184,7 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
   <ul class="nav-links">
     <li><a href="#formats">Программа</a></li>
     <li><a href="#locations">Локации</a></li>
-    <li><a href="#expert">Эксперт</a></li>
+    <li><a href="#expert">Автор</a></li>
     <li><a href="#booking">Стоимость</a></li>
     <li><a href="https://forms.yandex.ru/u/6a96fda249af47379d4e96dd" target="_blank" rel="noopener" class="nav-cta">Забронировать</a></li>
   </ul>
@@ -2159,7 +2197,7 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
 <div class="mobile-menu" id="mobileMenu">
   <a href="#formats" class="mobile-link" onclick="closeMobileMenu()">Программа</a>
   <a href="#locations" class="mobile-link" onclick="closeMobileMenu()">Локации</a>
-  <a href="#expert" class="mobile-link" onclick="closeMobileMenu()">Эксперт</a>
+  <a href="#expert" class="mobile-link" onclick="closeMobileMenu()">Автор</a>
   <a href="#booking" class="mobile-link" onclick="closeMobileMenu()">Стоимость</a>
   <a href="https://forms.yandex.ru/u/6a96fda249af47379d4e96dd" target="_blank" rel="noopener" class="mobile-link mobile-cta" onclick="closeMobileMenu()">Забронировать</a>
 </div>
@@ -2270,13 +2308,18 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
         </div>
       </div>
       <div class="expert-info reveal" style="transition-delay:0.2s">
-        <p class="section-eyebrow">Об эксперте</p>
+        <p class="section-eyebrow">Об авторе</p>
         <h2 class="expert-name">Татьяна Новосёлова</h2>
-        <p class="expert-title">Психолог-консультант, коуч ресурсных состояний, сертифицированный Wingwave-коуч</p>
+        <p class="expert-title">Психолог-консультант, коуч ICF, командный коуч, Wingwave-коуч, бизнес-тренер.</p>
         <div class="glass-divider"></div>
-        <p class="expert-bio">Более 20 лет профессиональной практики в области эмоционального благополучия и восстановления ресурсного состояния.</p>
-        <p class="expert-bio">С 2016 года проводит недели Well-Being в отеле Green Flow (Красная Поляна) — одном из первых в России отелей, работающих в концепции осознанного отдыха.</p>
-        <p class="expert-bio"><strong>Автор программ:</strong> ландшафтотерапии, восстановления ресурсного состояния, стресс-менеджмента и эмоциональной устойчивости.</p>
+        <p class="expert-bio">Автор методики психологического сопровождения средствами ландшафтотерапии «Природа восстанавливает».</p>
+        <p class="expert-bio">20+ лет помогаю людям и командам восстанавливать энергию и управлять своим состоянием — через психологию, нейробиологию и осознанное взаимодействие с природой.</p>
+        <p class="expert-bio">Помогаю развивать <strong>адаптивность, гибкость и жизнестойкость</strong> — компетенцию, которая входит в топ-3 ключевых навыков 2027 по данным Всемирного экономического форума (WEF, 46%).</p>
+        <p class="expert-bio"><strong>Моя зона — энергия и ресурсное состояние. Я не работаю с «любыми запросами».</strong></p>
+        <ul class="expert-list">
+          <li><strong>Для человека</strong> — это умение влиять на своё состояние и управлять им.</li>
+          <li><strong>Для бизнеса</strong> — стресс-менеджмент, профилактика выгорания и поддержка удержания персонала.</li>
+        </ul>
         <button class="btn-more" style="margin-left:0;margin-top:0.8rem;" onclick="document.getElementById('expertModal').classList.add('open')">Подробнее</button>
         <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.5rem;">
           <a href="https://t.me/tatyNovoselova" target="_blank" class="btn-glass-gold" style="background:linear-gradient(135deg,rgba(244,180,30,0.28),rgba(220,140,30,0.28));border-color:rgba(244,180,30,0.65);">Написать в Telegram</a>
@@ -2516,7 +2559,7 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
     <ul class="footer-links">
       <li><a href="#formats">Программа</a></li>
       <li><a href="#locations">Локации</a></li>
-      <li><a href="#expert">Эксперт</a></li>
+      <li><a href="#expert">Автор</a></li>
       <li><a href="#booking">Стоимость</a></li>
     </ul>
   </div>
@@ -2693,58 +2736,30 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
   <div class="expert-modal">
     <button class="modal-close" onclick="document.getElementById('expertModal').classList.remove('open')">✕</button>
 
-    <p class="modal-section-title">Совокупный стаж по видам деятельности</p>
-    <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:0.5rem;">
-
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.4rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;gap:1rem;">
-        <span style="font-size:0.88rem;color:#ffffff;font-weight:600;flex:1;">Wingwave-коуч: коучинг состояний</span>
-        <span style="font-size:0.78rem;font-weight:700;color:var(--accent1);white-space:nowrap;padding:0.2rem 0.7rem;background:rgba(79,209,197,0.1);border:1px solid rgba(79,209,197,0.25);border-radius:100px;">с 2021 г.</span>
-      </div>
-
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.4rem;background:rgba(244,208,63,0.06);border:1px solid rgba(244,208,63,0.15);border-radius:16px;gap:1rem;">
-        <span style="font-size:0.88rem;color:#ffffff;font-weight:600;flex:1;">Командный коучинг</span>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;"><span style="font-size:1.35rem;font-weight:800;letter-spacing:-0.03em;background:linear-gradient(135deg,var(--gold),var(--accent1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">5 000+ часов</span><span style="font-size:0.72rem;font-weight:600;color:var(--accent1);margin-top:0.2rem;display:block;text-align:right;">с 2011 г.</span></div>
-      </div>
-
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.4rem;background:rgba(244,208,63,0.06);border:1px solid rgba(244,208,63,0.15);border-radius:16px;gap:1rem;">
-        <span style="font-size:0.88rem;color:#ffffff;font-weight:600;flex:1;">Индивидуальный коучинг</span>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;"><span style="font-size:1.35rem;font-weight:800;letter-spacing:-0.03em;background:linear-gradient(135deg,var(--gold),var(--accent1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">5 000+ часов</span><span style="font-size:0.72rem;font-weight:600;color:var(--accent1);margin-top:0.2rem;display:block;text-align:right;">с 2002 г.</span></div>
-      </div>
-
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.4rem;background:rgba(244,208,63,0.06);border:1px solid rgba(244,208,63,0.15);border-radius:16px;gap:1rem;">
-        <span style="font-size:0.88rem;color:#ffffff;font-weight:600;flex:1;">Бизнес-тренинги и мастер-классы</span>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;"><span style="font-size:1.35rem;font-weight:800;letter-spacing:-0.03em;background:linear-gradient(135deg,var(--gold),var(--accent1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">5 000+ часов</span><span style="font-size:0.72rem;font-weight:600;color:var(--accent1);margin-top:0.2rem;display:block;text-align:right;">с 2002 г.</span></div>
-      </div>
-
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.4rem;background:rgba(244,208,63,0.06);border:1px solid rgba(244,208,63,0.15);border-radius:16px;gap:1rem;">
-        <span style="font-size:0.88rem;color:#ffffff;font-weight:600;flex:1;">Консультирование</span>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;"><span style="font-size:1.35rem;font-weight:800;letter-spacing:-0.03em;background:linear-gradient(135deg,var(--gold),var(--accent1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">5 000+ часов</span><span style="font-size:0.72rem;font-weight:600;color:var(--accent1);margin-top:0.2rem;display:block;text-align:right;">с 2002 г.</span></div>
-      </div>
-
-    </div>
-
-    <div class="modal-divider"></div>
-
     <div class="modal-name">Татьяна Новосёлова</div>
-    <p class="modal-section-title" style="margin-top:1rem">Образование и сертификации</p>
-    <ul class="modal-cert-list">
-      <li>Дипломированный психолог-консультант</li>
-      <li>Сертифицированный коуч (ICF)</li>
-      <li>Сертифицированный командный коуч (ICF)</li>
-      <li>Сертифицированный бизнес-тренер</li>
-      <li>Сертифицированный Wingwave-коуч</li>
-    </ul>
+    <p class="modal-para" style="margin-top:0.2rem;">Психолог-консультант, коуч ICF, командный коуч, Wingwave-коуч, бизнес-тренер.</p>
 
-    <div class="modal-divider"></div>
+    <h3 class="modal-heading">Почему это важно сейчас</h3>
+    <p class="modal-para">В 2027 году адаптивность, гибкость и жизнестойкость входят в топ-3 ключевых компетенций по версии Всемирного экономического форума. Это не «мягкий навык», а способность выдерживать нагрузку, быстро восстанавливаться и сохранять ясность в изменениях.</p>
+    <p class="modal-para">Я развиваю ту способность через управление состоянием: внимание, дыхание, восстановление энергии, снижение тревожности и расслабление.</p>
 
-    <p class="modal-section-title">Результаты работы</p>
+    <h3 class="modal-heading">Как это реализуется в авторском подходе</h3>
     <ul class="modal-result-list">
-      <li>Рост уверенности и внутреннего авторитета</li>
-      <li>Управление своим ресурсным состоянием</li>
-      <li>Снятие стресса, тревожности и напряжения — усиление чувства расслабленности и спокойствия</li>
-      <li>Умение вести элегантную коммуникацию в уважении к себе и другому</li>
-      <li>Знание как влиять на всё в своей жизни и опыт смены состояний</li>
+      <li><strong>Адаптивность и гибкость</strong> — способность менять поведение вслед за изменениями, не теряя устойчивости. В моём подходе это навык выбирать своё состояние и управлять им.</li>
+      <li><strong>Жизнестойкость</strong> — не «терпеть», а быстро восстанавливаться и возвращаться в ресурс. Это практики и инструменты: дыхание, внимание, ресурсное место, «точка покоя», альфа-состояние.</li>
+      <li><strong>Лидерство и влияние</strong> — устойчивый руководитель (человек) влияет из состояния, а не из реакции.</li>
+      <li><strong>Системное и креативное мышление</strong> — ясная голова видит больше вариантов; перегрузка сужает восприятие.</li>
     </ul>
+
+    <h3 class="modal-heading">Практикум по восстановлению нервной системы в формате экскурсии с психологом</h3>
+    <p class="modal-para">Авторская программа обучения управлению своим состоянием. В ней вы научитесь снижать стресс, уменьшать тревожность и самостоятельно возвращать себя в ресурсное состояние с помощью природы и техник, основанных на нейробиологии.</p>
+
+    <h3 class="modal-heading">Результат</h3>
+    <p class="modal-para">Я не просто снижаю стресс. Я учу людей понимать своё состояние и самостоятельно возвращать себе внутреннее спокойствие.</p>
+    <p class="modal-para">Лучший психолог — это тот, который постепенно становится вам не нужен. Потому что вы научились помогать себе сами.</p>
+
+    <blockquote class="modal-quote">«Я наконец перестал жить в постоянном напряжении».</blockquote>
+    <p class="modal-quote-source">— слова клиента</p>
 
   </div>
 </div>
