@@ -2258,7 +2258,10 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
 
 /* Floating controls when the events widget is shown */
 @media (min-width: 700px) {
-  body:has(#abretrit-events-widget) .EWBookingWidgetTrigger { right: 400px !important; }
+  body:has(#abretrit-events-widget) .EWBookingWidgetTrigger {
+    right: 20px !important;
+    bottom: calc(20px + var(--events-widget-h, 0px) + 14px) !important;
+  }
 }
 @media (max-width: 699px) {
   body:has(#abretrit-events-widget) .EWBookingWidgetTrigger { bottom: 90px !important; }
@@ -3085,6 +3088,34 @@ document.addEventListener('keydown', function (e) {
 
 <script src="events-data.js"></script>
 <script src="events-widget.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+
+  function update() {
+    var host = document.getElementById('abretrit-events-widget');
+    if (!host) return;
+    root.style.setProperty('--events-widget-h', Math.round(host.getBoundingClientRect().height) + 'px');
+  }
+
+  function init() {
+    var host = document.getElementById('abretrit-events-widget');
+    if (!host) return;
+    update();
+    if (window.ResizeObserver) {
+      new ResizeObserver(update).observe(host);
+    } else {
+      window.addEventListener('resize', update);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 
 </body>
 </html>
