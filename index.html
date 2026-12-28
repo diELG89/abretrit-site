@@ -2155,6 +2155,15 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
   .consent-actions { flex-direction: column-reverse; }
   .consent-btn { width: 100%; }
 }
+
+/* Floating controls when the events widget is shown */
+@media (min-width: 700px) {
+  body:has(#abretrit-events-widget) .EWBookingWidgetTrigger { right: 400px !important; }
+}
+@media (max-width: 699px) {
+  body:has(#abretrit-events-widget) .EWBookingWidgetTrigger { bottom: 90px !important; }
+}
+body:has(#abretrit-events-widget) .scroll-top { left: 1.5rem; right: auto; }
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -2913,7 +2922,15 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
 
     document.addEventListener('click', function (e) {
       if (overlay.contains(e.target)) return;
-      var link = e.target.closest ? e.target.closest('a[href]') : null;
+      var link = null;
+      if (e.composedPath) {
+        var path = e.composedPath();
+        for (var i = 0; i < path.length; i++) {
+          var node = path[i];
+          if (node && node.tagName === 'A' && node.href) { link = node; break; }
+        }
+      }
+      if (!link) link = e.target.closest ? e.target.closest('a[href]') : null;
       if (!link || !isBookingLink(link.href)) return;
       e.preventDefault();
       e.stopPropagation();
@@ -2942,6 +2959,9 @@ section { padding: 6rem 2rem; position: relative; z-index: 1; }
     });
   })();
 </script>
+
+<script src="events-data.js"></script>
+<script src="events-widget.js"></script>
 
 </body>
 </html>
